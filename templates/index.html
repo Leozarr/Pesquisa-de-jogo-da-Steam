@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Steam Player Stats</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam" class="steam-logo">
+    </header>
+<div id="carrossel" class="carrossel">
+    <img id="carrossel-img" src="" alt="">
+    <div class="carrossel-info">
+        <span id="carrossel-nome">Carregando...</span>
+        <span id="carrossel-jogadores"></span>
+    </div>
+</div>
+    <main class="container">
+        <h1>Quantos estão jogando agora?</h1>
+        <p class="subtitulo">Pesquise um jogo e veja os números direto da Steam</p>
+
+        <form method="POST" class="busca">
+            <input type="text" name="nome_jogo" placeholder="Digite o nome do jogo..." required autofocus>
+            <button type="submit">Buscar</button>
+        </form>
+
+        {% if erro %}
+            <p class="erro">{{ erro }}</p>
+        {% endif %}
+
+        {% if resultado %}
+        <section class="resultado">
+            <img src="{{ resultado.imagem }}" alt="{{ resultado.nome }}" class="capa-jogo">
+            <h2>{{ resultado.nome }}</h2>
+
+            <div class="caixa destaque">
+                <span class="numero">{{ "{:,}".format(resultado.jogadores_agora).replace(",", ".") }}</span>
+                <span class="label">jogadores ativos agora</span>
+            </div>
+
+            {% if resultado.historico %}
+            <div class="grafico-container">
+                <p class="grafico-titulo">Média de jogadores por mês</p>
+                <canvas id="grafico"></canvas>
+            </div>
+            <script>
+                const labels = {{ resultado.historico | map(attribute='mes') | list | tojson }};
+                const dados = {{ resultado.historico | map(attribute='media') | list | tojson }};
+
+                new Chart(document.getElementById('grafico'), {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Média mensal',
+                            data: dados,
+                            borderColor: '#66c0f4',
+                            backgroundColor: 'rgba(102, 192, 244, 0.15)',
+                            fill: true,
+                            tension: 0.35,
+                            pointBackgroundColor: '#66c0f4',
+                            pointRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { color: '#c7d5e0' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#c7d5e0' }, grid: { display: false } }
+                        }
+                    }
+                });
+            </script>
+            {% endif %}
+        </section>
+        {% endif %}
+    </main>
+    <script>
+    async function atualizarCarrossel() {
+        const el = document.getElementById('carrossel');
+        el.classList.add('fade-out');
+
+        try {
+            const resposta = await fetch('/api/jogo-aleatorio');
+            const dados = await resposta.json();
+
+            setTimeout(() => {
+                if (!dados.erro) {
+                    document.getElementById('carrossel-img').src = dados.imagem;
+                    document.getElementById('carrossel-nome').textContent = dados.nome;
+                    document.getElementById('carrossel-jogadores').textContent =
+                        dados.jogadores.toLocaleString('pt-BR') + ' jogadores agora';
+                }
+                el.classList.remove('fade-out');
+            }, 400);
+        } catch (e) {
+            console.error('Erro ao buscar jogo aleatório', e);
+        }
+    }
+
+    atualizarCarrossel();
+    setInterval(atualizarCarrossel, 6000);
+</script>
+</body>
+</html>

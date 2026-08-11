@@ -1,0 +1,197 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(180deg, #1b2838 0%, #0f1720 100%);
+    color: white;
+    min-height: 100vh;  
+}
+
+.topbar {
+    display: flex;
+    justify-content: flex-start;
+    padding: 24px 48px;
+}
+.steam-logo {
+    width: 80px;
+    filter: drop-shadow(0 0 6px rgba(102, 192, 244, 0.5));
+
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto 0;
+    text-align: center;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    color: #8f98a0;
+    margin-bottom: 30px;
+}
+
+.busca {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: #2a3f5a;
+    padding: 8px;
+    border-radius: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.busca input {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #1b2838;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.busca input::placeholder { color: #6b7a8f; }
+
+.busca button {
+    padding: 12px 24px;
+    background: linear-gradient(90deg, #66c0f4, #4a9fd8);
+    color: #0f1720;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.busca button:hover { transform: scale(1.05); }
+
+.erro {
+    color: #ff6b6b;
+    margin-top: 20px;
+}
+
+.resultado {
+    margin-top: 40px;
+    animation: aparecer 0.4s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.capa-jogo {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.resultado h2 {
+    margin: 20px 0;
+}
+
+.numeros {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.caixa {
+    flex: 1;
+    background: #2a3f5a;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.numero {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+    color: #66c0f4;
+}
+
+.label {
+    font-size: 13px;
+    color: #8f98a0;
+}
+
+.grafico-container {
+    background: #1b2838;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.carrossel {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(42, 63, 90, 0.5);
+    border: 1px solid rgba(102, 192, 244, 0.2);
+    border-radius: 14px;
+    padding: 12px 20px;
+    margin-bottom: 30px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.carrossel.fade-out {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+.carrossel img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    .carrossel {
+    position: relative;
+    /* ...o resto que você já tem continua igual... */
+}
+
+}
+.carrossel {
+    position: relative;
+    box-shadow:
+        -10px 0 24px 0 rgba(229, 93, 100, 0.55),
+        10px 0 24px 0 rgba(163, 207, 6, 0.55);
+    animation: pulsar-neon 2.5s ease-in-out infinite;
+    /* ...resto que já existe no .carrossel continua igual, não apaga */
+}
+
+@keyframes pulsar-neon {
+    0%, 100% {
+        box-shadow:
+            -10px 0 24px 0 rgba(155, 93, 229, 0.55),
+            10px 0 24px 0 rgba(163, 207, 6, 0.55);
+    }
+    50% {
+        box-shadow:
+            -14px 0 34px 4px rgba(155, 93, 229, 0.8),
+            14px 0 34px 4px rgba(163, 207, 6, 0.8);
+    }
+}
+
+.carrossel-info span:first-child {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.carrossel-info span:last-child {
+    font-size: 20px;
+    color: #66c0f4;
+}
